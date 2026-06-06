@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor Hotel & Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #0d0d0d;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+    color: #fff;
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0f1419 0%, #1c2331 100%);
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 3px solid #d4af37;
+    box-shadow: 0 4px 25px rgba(212, 175, 55, 0.3);
+  }
+
+  .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .logo-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #d4af37, #f4d03f);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f1419;
+  }
+
+  .logo-text h1 {
+    font-size: 32px;
+    color: #fff;
+    text-align: left;
+  }
+
+  .logo-text p {
+    font-size: 13px;
+    color: #d4af37;
+    text-align: left;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .contact-info {
+    text-align: right;
+  }
+
+  .contact-info p {
+    font-size: 14px;
+    color: #bbb;
+    margin: 3px 0;
+  }
+
+  .contact-info strong {
+    color: #d4af37;
+    font-size: 16px;
+  }
+
+  /* NAVBAR FIXED */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(15, 20, 25, 0.98);
+    backdrop-filter: blur(12px);
+    padding: 12px 15px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    z-index: 1000;
+    border-bottom: 2px solid #d4af37;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 25px;
+    transition: 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  nav a:hover, nav a.active {
+    background: linear-gradient(90deg, #d4af37, #f4d03f);
+    color: #0f1419;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+  }
+
+  section {
+    padding: 60px 20px;
+    max-width: 1300px;
+    margin: auto;
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  section.active {
+    display: block;
+  }
+
+  section h2 {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 45px;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+  }
+
+  .home-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 40px;
+  }
+
+  .gallery-item {
+    position: relative;
+    height: 240px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    transition: 0.4s ease;
+    border: 2px solid transparent;
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-8px);
+    border-color: #d4af37;
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+  }
+
+  .welcome-text {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 45px 35px;
+    background: rgba(15, 20, 25, 0.8);
+    border-radius: 20px;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .welcome-text p {
+    font-size: 18px;
+    color: #ddd;
+    line-height: 1.9;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+
+  .menu-card {
+    background: rgba(15, 20, 25, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #2a2a2a;
+    transition: 0.4s ease;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-10px);
+    border-color: #d4af37;
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4);
+  }
+
+  .menu-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.4s;
+    background: #1a1a1a;
+  }
+
+  .menu-card:hover .menu-img {
+    transform: scale(1.08);
+  }
+
+  .menu-content {
+    padding: 22px;
+  }
+
+  .menu-content h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #fff;
+    min-height: 45px;
+  }
+
+  .menu-content .price {
+    font-size: 24px;
+    font-weight: 700;
+    color: #d4af37;
+    margin-bottom: 15px;
+  }
+
+  .order-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #25D366, #128C7E);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .order-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+  }
+
+  footer {
+    background: linear-gradient(135deg, #0f1419 0%, #1c2331 100%);
+    padding: 50px 20px 20px;
+    border-top: 3px solid #d4af37;
+    margin-top: 80px;
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+  }
+
+  .footer-box h3 {
+    color: #d4af37;
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+
+  .footer-box p, .footer-box a {
+    color: #bbb;
+    margin: 8px 0;
+    font-size: 14px;
+    text-decoration: none;
+    display: block;
+  }
+
+  .footer-box a:hover {
+    color: #d4af37;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #2a2a2a;
+    color: #888;
+    font-size: 13px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media(max-width: 1024px) {
+    .home-gallery { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media(max-width: 768px) {
+    .header-content {
+      flex-direction: column;
+      text-align: center;
+    }
+    .logo-text h1, .logo-text p {
+      text-align: center;
+    }
+    .contact-info {
+      text-align: center;
+    }
+    nav { 
+      justify-content: flex-start; 
+      padding: 10px 12px;
+    }
+    nav a { 
+      font-size: 12px; 
+      padding: 8px 12px; 
+    }
+    section h2 { font-size: 28px; }
+    .home-gallery { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item { height: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="logo-section">
+      <div class="logo-icon">N</div>
+      <div class="logo-text">
+        <h1>Noor Hotel</h1>
+        <p>RESTAURANT & CATERING</p>
+      </div>
+    </div>
+    <div class="contact-info">
+      <p><strong>Order Now</strong></p>
+      <p>📞 0329-9213473</p>
+      <p>⏰ 11:00 AM - 11:00 PM</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <a onclick="showSection('home')" class="active">Home</a>
+  <a onclick="showSection('chicken')">Chicken</a>
+  <a onclick="showSection('breakfast')">Breakfast</a>
+  <a onclick="showSection('soup')">Soup</a>
+  <a onclick="showSection('barbbq')">Bar B.Q</a>
+  <a onclick="showSection('juice')">Fresh Juice</a>
+  <a onclick="showSection('shakes')">Shakes</a>
+  <a onclick="showSection('dessert')">Dessert</a>
+</nav>
+
+<section id="home" class="active">
+  <h2>Welcome to Noor Hotel</h2>
+  
+  <div class="home-gallery">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65fd?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1563379091331-03b21a11a4f8?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1582878826629-29b7adde258b?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1563805042-7684c58e7bfc?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1622597467836-f3285f2131cb?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'"></div>
+  </div>
+
+  <div class="welcome-text">
+    <p>Experience the authentic taste of Pakistan at Noor Hotel & Restaurant. 
+    From sizzling BBQ to aromatic biryani, we serve quality food made with fresh ingredients. 
+    Order now on WhatsApp and enjoy fast delivery!</p>
+  </div>
+</section>
+
+<section id="chicken">
+  <h2>Chicken</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Chicken Crunch</h3>
+        <div class="price">999 / 1950</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Crunch - 999 / 1950')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Chicken Hari Mirch</h3>
+        <div class="price">1050 / 1999</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Hari Mirch - 1050 / 1999')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1581922814484-77f9e56f6130?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Chicken Broast</h3>
+        <div class="price">1050 / 2000</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Broast - 1050 / 2000')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Chicken Malai Boti</h3>
+        <div class="price">750</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Malai Boti - 750')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1599481697884-35a7a584465f?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Chicken White Tikka Malai</h3>
+        <div class="price">480</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken White Tikka Malai - 480')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Chicken Green Tikka</h3>
+        <div class="price">480</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Green Tikka - 480')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="breakfast">
+  <h2>Breakfast</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1608033589677-82b43cb6c2a1?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Omelette</h3>
+        <div class="price">160</div>
+        <button class="order-btn" onclick="orderWhatsApp('Omelette - 160')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1631515242808-497c3fbd3972?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Chicken Mince</h3>
+        <div class="price">400 / 750</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Mince - 400 / 750')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Mix Veg</h3>
+        <div class="price">430 / 850</div>
+        <button class="order-btn" onclick="orderWhatsApp('Mix Veg - 430 / 850')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Pratha</h3>
+        <div class="price">80</div>
+        <button class="order-btn" onclick="orderWhatsApp('Pratha - 80')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="soup">
+  <h2>Soup</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1547592166-23ac457b39c9?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Chicken Corn Soup</h3>
+        <div class="price">410 / 799</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Corn Soup - 410 / 799')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Chicken Hot & Sour Soup</h3>
+        <div class="price">430 / 850</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Hot & Sour Soup - 430 / 850')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1604908177522-9d2ef67b5ca0?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Chicken Special Soup</h3>
+        <div class="price">450 / 900</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Special Soup - 450 / 900')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="barbbq">
+  <h2>Bar B.Q</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1608039821075-564e307c40a1?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Special Bar B.Q Noor Platter</h3>
+        <div class="price">1999 / 3999</div>
+        <button class="order-btn" onclick="orderWhatsApp('Special Bar B.Q Noor Platter - 1999 / 3999')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Chicken Boti</h3>
+        <div class="price">700</div>
+        <button class="order-btn" onclick="orderWhatsApp('Chicken Boti - 700')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Mutton Namkeen</h3>
+        <div class="price">1750 / 3450</div>
+        <button class="order-btn" onclick="orderWhatsApp('Mutton Namkeen - 1750 / 3450')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="juice">
+  <h2>Fresh Juice</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131cb?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Orange Juice</h3>
+        <div class="price">250</div>
+        <button class="order-btn" onclick="orderWhatsApp('Orange Juice - 250')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Apple Juice</h3>
+        <div class="price">250</div>
+        <button class="order-btn" onclick="orderWhatsApp('Apple Juice - 250')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Anar Juice</h3>
+        <div class="price">250</div>
+        <button class="order-btn" onclick="orderWhatsApp('Anar Juice - 250')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Mango Milk Shake</h3>
+        <div class="price">250</div>
+        <button class="order-btn" onclick="orderWhatsApp('Mango Milk Shake - 250')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shakes">
+  <h2>Ice Cream Shakes</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1563805042-7684c58e7bfc?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Ice Cream Shake</h3>
+        <div class="price">300</div>
+        <button class="order-btn" onclick="orderWhatsApp('Ice Cream Shake - 300')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1551024608-c0fd117d802b?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Noor Special Faluda Shake</h3>
+        <div class="price">350</div>
+        <button class="order-btn" onclick="orderWhatsApp('Noor Special Faluda Shake - 350')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dessert">
+  <h2>Dessert</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1563805042-7684c58e7bfc?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Gajar Ka Halwa</h3>
+        <div class="price">1300</div>
+        <button class="order-btn" onclick="orderWhatsApp('Gajar Ka Halwa - 1300')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Custard</h3>
+        <div class="price">800</div>
+        <button class="order-btn" onclick="orderWhatsApp('Custard - 800')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Jelly</h3>
+        <div class="price">700</div>
+        <button class="order-btn" onclick="orderWhatsApp('Jelly - 700')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" class="menu-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+      <div class="menu-content">
+        <h3>Sizzling Brownie</h3>
+        <div class="price">480</div>
+        <button class="order-btn" onclick="orderWhatsApp('Sizzling Brownie - 480')">🟢 Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-box">
+      <h3>Noor Hotel</h3>
+      <p>Serving authentic taste since day one. Quality food, fresh ingredients, happy customers.</p>
+    </div>
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <a href="#" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('chicken')">Menu</a>
+      <a href="#" onclick="showSection('contact')">Contact</a>
+    </div>
+    <div class="footer-box">
+      <h3>Contact Info</h3>
+      <p>📞 0329-9213473</p>
+      <p>📍 Your Address Here</p>
+      <p>⏰ 11:00 AM - 11:00 PM</p>
+    </div>
+    <div class="footer-box">
+      <h3>Follow Us</h3>
+      <p>Facebook | Instagram</p>
+      <p>WhatsApp: 0329-9213473</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Noor Hotel & Restaurant. All Rights Reserved</p>
+  </div>
+<script>
+function showSection(id) {
+  document.querySelectorAll('section').forEach(sec => {
+    sec.classList.remove('active');
+  });
+  
+  document.getElementById(id).classList.add('active');
+  
+  document.querySelectorAll('nav a').forEach(link => {
+    link.classList.remove('active');
+  });
+  event.target.classList.add('active');
+  
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function orderWhatsApp(item) {
+  let phone = "923299213473";
+  let message = `Assalamualaikum! Mujhe yeh order karna hai:%0A${item}`;
+  let url = `https://wa.me/${phone}?text=${message}`;
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
